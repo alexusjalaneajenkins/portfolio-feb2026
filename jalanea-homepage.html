@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alexus Jalanea Jenkins — Jalanea.dev</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Sora:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cloud: #FDFBF8;
+    --soft-sky: #B8CCD8;
+    --soft-sky-hover: #A3BDCC;
+    --sandstone: #C9B8A8;
+    --distant-leaf: #8FA88F;
+    --nightstand-flower: #D4A0A0;
+    --charcoal: #3A3A3A;
+    --body-text: #5A5A5A;
+    --light-divider: #EDE8E0;
+    --faint-sky: #E8F0F5;
+  }
+
+  *, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: 'Sora', sans-serif;
+    font-weight: 300;
+    color: var(--charcoal);
+    background: var(--cloud);
+    line-height: 1.6;
+  }
+
+  /* ========================= */
+  /* NAVIGATION                 */
+  /* ========================= */
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 36px;
+    position: relative;
+    z-index: 10;
+  }
+
+  .nav-logo {
+    font-family: 'Lora', serif;
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--charcoal);
+    opacity: 0.7;
+    text-decoration: none;
+    line-height: 1.2;
+    transition: opacity 0.3s ease;
+  }
+
+  .nav-logo:hover {
+    opacity: 1;
+  }
+
+  .nav-menu {
+    font-family: 'Sora', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 300;
+    color: var(--sandstone);
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    background: none;
+    border: none;
+    padding: 4px 0;
+  }
+
+  .nav-menu:hover {
+    color: var(--charcoal);
+  }
+
+  /* ========================= */
+  /* HERO / HEADLINE            */
+  /* ========================= */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-height: calc(70vh - 72px);
+    padding: 40px 32px 60px;
+    position: relative;
+  }
+
+  .hero-name {
+    font-family: 'Lora', serif;
+    font-weight: 400;
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    color: var(--charcoal);
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+    margin-bottom: 18px;
+  }
+
+  .hero-tagline {
+    font-family: 'Lora', serif;
+    font-weight: 400;
+    font-style: italic;
+    font-size: clamp(0.95rem, 2vw, 1.15rem);
+    color: var(--body-text);
+    margin-bottom: 12px;
+    letter-spacing: 0.01em;
+  }
+
+  .hero-pull {
+    font-family: 'Sora', sans-serif;
+    font-weight: 300;
+    font-size: clamp(0.78rem, 1.5vw, 0.92rem);
+    color: var(--sandstone);
+    letter-spacing: 0.02em;
+  }
+
+  /* ========================= */
+  /* INTRODUCTION               */
+  /* ========================= */
+  .intro {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 40px 32px 80px;
+    text-align: center;
+  }
+
+  .intro p {
+    font-family: 'Sora', sans-serif;
+    font-weight: 300;
+    font-size: 0.98rem;
+    line-height: 1.82;
+    color: var(--body-text);
+    margin-bottom: 20px;
+  }
+
+  .intro p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* ========================= */
+  /* THIN DIVIDER               */
+  /* ========================= */
+  .divider-thin {
+    width: 50px;
+    height: 1px;
+    background: var(--sandstone);
+    margin: 0 auto;
+    opacity: 0.35;
+  }
+
+  /* ========================= */
+  /* PATHS SECTION              */
+  /* ========================= */
+  .paths {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 60px 32px 40px;
+  }
+
+  .path-item {
+    padding: 44px 0;
+    text-align: center;
+    border-bottom: 1px solid var(--light-divider);
+    transition: background 0.4s ease;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .path-item:last-child {
+    border-bottom: none;
+  }
+
+  .path-item.is-live:hover {
+    background: rgba(184, 204, 216, 0.06);
+  }
+
+  .path-item.is-live {
+    cursor: pointer;
+  }
+
+  .path-item.is-soon {
+    opacity: 0.45;
+    cursor: default;
+  }
+
+  .path-name {
+    font-family: 'Lora', serif;
+    font-weight: 500;
+    font-size: 1.2rem;
+    color: var(--charcoal);
+    margin-bottom: 6px;
+  }
+
+  .path-desc {
+    font-family: 'Sora', sans-serif;
+    font-weight: 300;
+    font-size: 0.84rem;
+    color: var(--body-text);
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+
+  .path-status {
+    font-family: 'Sora', sans-serif;
+    font-size: 0.62rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sandstone);
+  }
+
+  .path-status.live {
+    color: var(--distant-leaf);
+  }
+
+  .flower-dot {
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--nightstand-flower);
+    margin-right: 4px;
+    vertical-align: middle;
+    opacity: 0.7;
+  }
+
+  /* ========================= */
+  /* CONTACT SECTION            */
+  /* ========================= */
+  .contact {
+    text-align: center;
+    padding: 80px 32px 100px;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .contact-greeting {
+    font-family: 'Lora', serif;
+    font-weight: 400;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--charcoal);
+    margin-bottom: 16px;
+  }
+
+  .contact-body {
+    font-family: 'Sora', sans-serif;
+    font-weight: 300;
+    font-size: 0.92rem;
+    line-height: 1.75;
+    color: var(--body-text);
+    margin-bottom: 8px;
+  }
+
+  .contact-invite {
+    font-family: 'Sora', sans-serif;
+    font-weight: 300;
+    font-size: 0.92rem;
+    color: var(--body-text);
+    margin-bottom: 28px;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 14px 32px;
+    border-radius: 100px;
+    background: var(--soft-sky);
+    color: var(--charcoal);
+    font-family: 'Sora', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.35s ease;
+  }
+
+  .btn-primary:hover {
+    background: var(--soft-sky-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(184, 204, 216, 0.35);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(184, 204, 216, 0.2);
+  }
+
+  /* ========================= */
+  /* FOOTER                     */
+  /* ========================= */
+  .site-footer {
+    text-align: center;
+    padding: 32px;
+    font-family: 'Sora', sans-serif;
+    font-size: 0.7rem;
+    color: var(--sandstone);
+    opacity: 0.5;
+    letter-spacing: 0.04em;
+  }
+
+  /* ========================= */
+  /* MOBILE RESPONSIVE          */
+  /* ========================= */
+  @media (max-width: 640px) {
+    .nav {
+      padding: 20px 20px;
+    }
+
+    .nav-logo {
+      font-size: 0.88rem;
+    }
+
+    .hero {
+      min-height: calc(65vh - 60px);
+      padding: 32px 20px 48px;
+    }
+
+    .hero-name {
+      font-size: 1.9rem;
+    }
+
+    .hero-tagline {
+      font-size: 0.92rem;
+    }
+
+    .hero-pull {
+      font-size: 0.76rem;
+    }
+
+    .intro {
+      padding: 32px 20px 64px;
+    }
+
+    .intro p {
+      font-size: 0.9rem;
+    }
+
+    .paths {
+      padding: 48px 20px 32px;
+    }
+
+    .path-item {
+      padding: 32px 0;
+    }
+
+    .path-name {
+      font-size: 1.05rem;
+    }
+
+    .contact {
+      padding: 64px 20px 80px;
+    }
+
+    .btn-primary {
+      display: block;
+      width: 100%;
+      text-align: center;
+      max-width: 300px;
+      margin: 0 auto;
+    }
+  }
+
+  /* Focus styles for accessibility */
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--soft-sky);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+
+  /* Selection color */
+  ::selection {
+    background: rgba(184, 204, 216, 0.3);
+    color: var(--charcoal);
+  }
+</style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <a href="#" class="nav-logo" aria-label="Jalanea — home">Jalanea</a>
+    <button class="nav-menu" aria-label="Open menu">menu</button>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <h1 class="hero-name">Alexus Jalanea Jenkins</h1>
+    <p class="hero-tagline">Artist. Builder. Mirror maker.</p>
+    <p class="hero-pull">My name means defender of light — and it's not a coincidence.</p>
+  </header>
+
+  <!-- INTRODUCTION -->
+  <section class="intro" aria-label="Introduction">
+    <p>I build websites that work like mirrors — tools that reflect who you already are, so you can see clearly enough to move forward.</p>
+    <p>I believe everyone is capable. Everyone is worthy. Sometimes the only thing missing is a clean mirror and enough light to see by.</p>
+    <p>This is my home on the internet. Look around. Stay as long as you need.</p>
+  </section>
+
+  <div class="divider-thin" role="separator"></div>
+
+  <!-- PATHS -->
+  <section class="paths" aria-label="Explore">
+    <a href="portfolio.html" class="path-item is-live" style="display:block; text-decoration:none; color:inherit;">
+      <div class="path-name">The Mirror Room</div>
+      <div class="path-desc">My portfolio. The work, the thinking, the philosophy behind it.</div>
+      <div class="path-status live"><span class="flower-dot" aria-hidden="true"></span>open</div>
+    </a>
+
+    <div class="path-item is-soon" aria-label="The Shelf — coming soon">
+      <div class="path-name">The Shelf</div>
+      <div class="path-desc">Tools I've built. Ready to use when you need them.</div>
+      <div class="path-status">coming soon</div>
+    </div>
+
+    <div class="path-item is-soon" aria-label="The Workshop — coming soon">
+      <div class="path-name">The Workshop</div>
+      <div class="path-desc">Freelance web development. I'll build your website.</div>
+      <div class="path-status">coming soon</div>
+    </div>
+
+    <div class="path-item is-soon" aria-label="The Studio — coming soon">
+      <div class="path-name">The Studio</div>
+      <div class="path-desc">Courses and coaching. Learn to build your own website.</div>
+      <div class="path-status">coming soon</div>
+    </div>
+  </section>
+
+  <div class="divider-thin" role="separator"></div>
+
+  <!-- CONTACT -->
+  <section class="contact" aria-label="Contact">
+    <p class="contact-greeting">Hey — thanks for stopping by.</p>
+    <p class="contact-body">Whether you're here to explore, to work on something, or just because you were curious — you're welcome here. Pull up a chair.</p>
+    <p class="contact-invite">Want to talk? I'd love to get to know you.</p>
+    <a href="#" class="btn-primary">Say hello</a>
+  </section>
+
+  <footer class="site-footer">
+    <p>© 2026 Alexus Jalanea Jenkins</p>
+  </footer>
+
+</body>
+</html>

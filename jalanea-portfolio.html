@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Jalanea.dev</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Sora:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cloud: #FDFBF8;
+    --soft-sky: #B8CCD8;
+    --soft-sky-hover: #A3BDCC;
+    --sandstone: #C9B8A8;
+    --distant-leaf: #8FA88F;
+    --nightstand-flower: #D4A0A0;
+    --charcoal: #3A3A3A;
+    --body-text: #5A5A5A;
+    --light-divider: #EDE8E0;
+    --faint-sky: #E8F0F5;
+  }
+
+  *, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: 'Sora', sans-serif;
+    font-weight: 300;
+    color: var(--charcoal);
+    background: var(--cloud);
+    line-height: 1.6;
+  }
+
+  /* ========================= */
+  /* NAVIGATION                 */
+  /* ========================= */
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 24px 36px;
+    position: relative;
+    z-index: 10;
+  }
+
+  .nav-left {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .nav-logo {
+    font-family: 'Lora', serif;
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--charcoal);
+    opacity: 0.7;
+    text-decoration: none;
+    line-height: 1.2;
+    transition: opacity 0.3s ease;
+  }
+
+  .nav-logo:hover {
+    opacity: 1;
+  }
+
+  .nav-page {
+    font-family: 'Sora', sans-serif;
+    font-weight: 300;
+    font-size: 0.68rem;
+    color: var(--sandstone);
+    letter-spacing: 0.06em;
+    margin-top: 2px;
+  }
+
+  .nav-menu {
+    font-family: 'Sora', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 300;
+    color: var(--sandstone);
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    background: none;
+    border: none;
+    padding: 4px 0;
+    margin-top: 3px;
+  }
+
+  .nav-menu:hover {
+    color: var(--charcoal);
+  }
+
+  /* ========================= */
+  /* THE HOOK                   */
+  /* ========================= */
+  .hook {
+    background: var(--faint-sky);
+    padding: 120px 32px;
+    text-align: center;
+  }
+
+  .hook-text {
+    font-family: 'Lora', serif;
+    font-weight: 400;
+    font-style: italic;
+    font-size: clamp(1.4rem, 3.5vw, 1.9rem);
+    color: var(--charcoal);
+    max-width: 620px;
+    margin: 0 auto;
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+  }
+
+  /* ========================= */
+  /* THE PHILOSOPHY             */
+  /* ========================= */
+  .philosophy {
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 100px 32px;
+  }
+
+  .philosophy p {
+    font-family: 'Lora', serif;
+    font-weight: 400;
+    font-size: 1.05rem;
+    line-height: 1.88;
+    color: var(--body-text);
+    margin-bottom: 28px;
+  }
+
+  .philosophy p:first-child {
+    font-size: 1.35rem;
+    font-weight: 500;
+    color: var(--charcoal);
+    margin-bottom: 32px;
+    line-height: 1.3;
+  }
+
+  .philosophy p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* ========================= */
+  /* THE EVIDENCE               */
+  /* ========================= */
+  .project-section {
+    padding: 64px 32px;
+  }
+
+  .project-section.bg-cloud {
+    background: var(--cloud);
+  }
+
+  .project-section.bg-sky {
+    background: var(--faint-sky);
+  }
+
+  .project-inner {
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .project-label {
+    font-family: 'Sora', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--sandstone);
+    margin-bottom: 12px;
+  }
+
+  .project-name {
+    font-family: 'Lora', serif;
+    font-weight: 500;
+    font-size: 1.35rem;
+    color: var(--charcoal);
+    margin-bottom: 22px;
+    line-height: 1.25;
+  }
+
+  .project-body p {
+    font-family: 'Sora', sans-serif;
+    font-weight: 300;
+    font-size: 0.93rem;
+    line-height: 1.82;
+    color: var(--body-text);
+    margin-bottom: 16px;
+  }
+
+  .project-body p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* ========================= */
+  /* THE CLOSE                  */
+  /* ========================= */
+  .close-section {
+    text-align: center;
+    padding: 100px 32px 120px;
+    background: var(--cloud);
+  }
+
+  .close-lead {
+    font-family: 'Lora', serif;
+    font-weight: 400;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--charcoal);
+    margin-bottom: 16px;
+  }
+
+  .close-body {
+    font-family: 'Sora', sans-serif;
+    font-weight: 300;
+    font-size: 0.92rem;
+    line-height: 1.75;
+    color: var(--body-text);
+    max-width: 480px;
+    margin: 0 auto 32px;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 14px 32px;
+    border-radius: 100px;
+    background: var(--soft-sky);
+    color: var(--charcoal);
+    font-family: 'Sora', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.35s ease;
+  }
+
+  .btn-primary:hover {
+    background: var(--soft-sky-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(184, 204, 216, 0.35);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(184, 204, 216, 0.2);
+  }
+
+  .btn-arrow {
+    color: var(--nightstand-flower);
+    display: inline-block;
+    transition: transform 0.3s ease;
+  }
+
+  .btn-primary:hover .btn-arrow {
+    transform: translateX(3px);
+  }
+
+  /* ========================= */
+  /* FOOTER                     */
+  /* ========================= */
+  .site-footer {
+    text-align: center;
+    padding: 32px;
+    font-family: 'Sora', sans-serif;
+    font-size: 0.7rem;
+    color: var(--sandstone);
+    opacity: 0.5;
+    letter-spacing: 0.04em;
+  }
+
+  /* ========================= */
+  /* MOBILE RESPONSIVE          */
+  /* ========================= */
+  @media (max-width: 640px) {
+    .nav {
+      padding: 20px 20px;
+    }
+
+    .nav-logo {
+      font-size: 0.88rem;
+    }
+
+    .hook {
+      padding: 80px 24px;
+    }
+
+    .hook-text {
+      font-size: 1.3rem;
+    }
+
+    .philosophy {
+      padding: 72px 24px;
+    }
+
+    .philosophy p {
+      font-size: 0.95rem;
+    }
+
+    .philosophy p:first-child {
+      font-size: 1.15rem;
+    }
+
+    .project-section {
+      padding: 48px 24px;
+    }
+
+    .project-name {
+      font-size: 1.2rem;
+    }
+
+    .project-body p {
+      font-size: 0.88rem;
+    }
+
+    .close-section {
+      padding: 72px 24px 88px;
+    }
+
+    .close-lead {
+      font-size: 1.08rem;
+    }
+
+    .btn-primary {
+      display: block;
+      width: 100%;
+      max-width: 300px;
+      margin: 0 auto;
+      text-align: center;
+    }
+  }
+
+  /* Focus styles for accessibility */
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--soft-sky);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+
+  /* Selection color */
+  ::selection {
+    background: rgba(184, 204, 216, 0.3);
+    color: var(--charcoal);
+  }
+</style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-left">
+      <a href="homepage.html" class="nav-logo" aria-label="Jalanea — home">Jalanea</a>
+      <span class="nav-page">Portfolio</span>
+    </div>
+    <button class="nav-menu" aria-label="Open menu">menu</button>
+  </nav>
+
+  <!-- THE HOOK -->
+  <header class="hook">
+    <p class="hook-text">I craft mirrors in the form of websites. So when you're uncertain, you have access to possibility.</p>
+  </header>
+
+  <!-- THE PHILOSOPHY -->
+  <section class="philosophy" aria-label="Philosophy">
+    <p>Everything is a mirror.</p>
+    <p>Your job. Your relationships. The people you surround yourself with. They're all reflections — showing you something about who you are. The same person, seen differently in every space.</p>
+    <p>But here's the thing about mirrors: they only work when the glass is clean. Most of the time, it's not. We look at ourselves through other people's judgments, through fear, through shame — and we think that's who we are. It's not. That's just the dirt on the glass.</p>
+    <p>What I do is clean the mirror. I build websites that take away the distortion and show you what's actually there. Not better. Not worse. Just clear.</p>
+    <p>And when you can finally see clearly — something shifts. The mirror becomes a portal. You stop seeing just who you are and start seeing who you could become. Not because someone told you what to be. Because you chose to look honestly.</p>
+    <p>That's what I mean by possibility. Not a promise. A door. It was always there. You just couldn't see it until the glass was clean.</p>
+  </section>
+
+  <!-- THE EVIDENCE -->
+
+  <!-- Project 01: Scaffold Builder -->
+  <section class="project-section bg-cloud" aria-label="Project: Scaffold Builder">
+    <div class="project-inner">
+      <div class="project-label">Project 01</div>
+      <h2 class="project-name">Scaffold Builder</h2>
+      <div class="project-body">
+        <p>Someone had ambition but no direction. The energy was there. The intention was there. But without a clear path, they kept putting time into things and not making progress. The world might call that laziness. It wasn't. It was the absence of structure, not the absence of effort.</p>
+        <p>I built a tool that takes someone's own thoughts and reflects them back — organized, structured, and ready to act on. It doesn't do the thinking for them. It shows them they were already thinking clearly. They just couldn't see it yet.</p>
+        <p>Once the mental strain lifts and direction appears, something deeper happens. There's space. Space to stop just surviving and start understanding yourself. The mirror doesn't just reflect your plans. Eventually, it reflects you.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Project 02: Jalanea ATS -->
+  <section class="project-section bg-sky" aria-label="Project: Jalanea ATS">
+    <div class="project-inner">
+      <div class="project-label">Project 02</div>
+      <h2 class="project-name">Jalanea ATS</h2>
+      <div class="project-body">
+        <p>Someone had a degree, the skills, and the drive. They applied for jobs — and got rejected. Over and over. Not because they couldn't do the work, but because their resume didn't get past a filter. A bot was deciding their future, and they didn't even know the rules it was playing by.</p>
+        <p>Meanwhile, the tools that claimed to help cost $15 to $50 a month — aimed at people who were applying for jobs because they needed to survive. That's not help. That's a toll booth in front of someone who's already struggling.</p>
+        <p>I built a tool where someone puts in their resume alongside a job description and sees exactly where the gap is — and how to close it. Not a score. Not a vague suggestion. Clarity. Priced at $5 a month or $15 once, because the people who need it most shouldn't be punished for needing it.</p>
+        <p>The problem was never the person. It was the gate. Now they can see how to open it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Project 03: Sunshine Method Tutoring Hub -->
+  <section class="project-section bg-cloud" aria-label="Project: Sunshine Method Tutoring Hub">
+    <div class="project-inner">
+      <div class="project-label">Project 03</div>
+      <h2 class="project-name">Sunshine Method Tutoring Hub</h2>
+      <div class="project-body">
+        <p>You start a new job as a tutor. You've never taught before. They hand you a Google Drive full of materials — diagnostics, lesson plans, first meeting protocols, payroll information, tax details. Everything you need is technically there. But it's buried. You're digging through dirt trying to figure out where to plant your seed.</p>
+        <p>And the whole time, the students who need you most are waiting. Kids with ADHD, autism, learning differences — kids who need you to show up clear and present. But you can't be clear for them if you're drowning in confusion yourself.</p>
+        <p>I took everything that was already there and organized it so that day one, you know exactly what to do. Materials are searchable. Videos are accessible. Taxes are presented as what they are — just math. The distance between "I just got hired" and "I know what I'm doing" gets shorter.</p>
+        <p>When the tutor's mental strain drops, something else happens. They show up differently for their students. The clarity doesn't stop with them. It cascades.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE CLOSE -->
+  <section class="close-section" aria-label="Get in touch">
+    <p class="close-lead">If something here resonated — let's talk.</p>
+    <p class="close-body">Not a pitch meeting. Not an interview. Just a conversation. I'd love to hear what you're working on, what you're thinking about, or what mirror you might need built.</p>
+    <a href="#" class="btn-primary">Let's craft something together <span class="btn-arrow" aria-hidden="true">→</span></a>
+  </section>
+
+  <footer class="site-footer">
+    <p>© 2026 Alexus Jalanea Jenkins</p>
+  </footer>
+
+</body>
+</html>
